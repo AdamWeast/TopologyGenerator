@@ -7,10 +7,14 @@ class RandomStream:
     # Retain the lowest 64 bits to simulate unsigned 64-bit arithmetic.
     UINT64_MASK = 0xFFFFFFFFFFFFFFFF
 
+
+    # -- INITIALIZATION ------------------------------------------------------------------------------------------------
     def __init__(self, initial_seed: int) -> None:
         """Initialize the random stream with the supplied seed."""
         self.current_seed = initial_seed & self.UINT64_MASK
 
+
+    # -- GET UNSIGNED INT64 --------------------------------------------------------------------------------------------
     def get_unsigned_int64(self) -> int:
         """Generate the next unsigned 64-bit pseudorandom integer."""
 
@@ -35,6 +39,7 @@ class RandomStream:
         return result
 
 
+    # -- RAND RANGE ----------------------------------------------------------------------------------------------------
     def rand_range(self, minimum: int, maximum: int) -> int:
         """Generate an unbiased random integer within an inclusive range."""
 
