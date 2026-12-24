@@ -57,7 +57,7 @@ class RandomStream:
         # Calculate the rejection threshold to eliminate modulo bias.
         threshold = (self.UINT64_MASK + 1) % range_size
 
-        # Generate the initial unsigned 64-bit pseudorandom integer.
+        # Generate the initial unsign ed 64-bit pseudorandom integer.
         random_value = self.get_unsigned_int64()
 
         # Reject values that fall outside the unbiased interval.
