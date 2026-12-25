@@ -19,10 +19,10 @@ class Policy:
 
         # Define the supported node count range.
         self.min_node_count: int = 50
-        self.max_node_count: int = 250
+        self.max_node_count: int = 50
 
         # Initialize the target node count.
-        self.target_node_count: int = 50
+        self.target_node_count: int = 0
 
         # Initialize an empty list to store the generated degree percentages.
         self.node_degree_percentages: list[int] = []

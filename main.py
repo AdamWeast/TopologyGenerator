@@ -1,31 +1,32 @@
 from topology import library
+from exporters import graphviz
 from topology.policy import Policy
 from topology.state import State
 from utils.random_stream import RandomStream
+from pathlib import Path
 
 
-# Initialize the topology policy.
+# Initialize the topology policy, state, and deterministic random stream.
 policy = Policy()
-
-# Initialize the topology state.
 state = State()
-
-# Initialize the deterministic random stream.
 random_stream = RandomStream(12345)
 
-library.generate_topology(
-    policy,
-    state,
-    random_stream
-)
+# Generate the topology.
+library.generate_topology(policy, state, random_stream)
 
-# Display the target node count.
-print("Target Node Count:", policy.target_node_count)
+# Define the output directory and create it if necessary.
+output_directory = Path("output")
+output_directory.mkdir(exist_ok=True)
 
-# Display the generated degree percentages.
-print("Degree percentages:", policy.node_degree_percentages)
+# Define the output file paths.
+dot_file_path = output_directory / "topology.dot"
+svg_file_path = output_directory / "topology.svg"
 
-# Display the generate topology state.
-for node_id in state.topology_map:
-    print(node_id, state.topology_map[node_id].adjacent_node_ids)
+# Export the topology to a DOT file.
+graphviz.export_topology_dot(state, dot_file_path)
 
+# Convert the DOT file into an SVG visualization.
+graphviz.convert_dot_to_svg(dot_file_path, svg_file_path)
+
+# Open the generated SVG visualization.
+graphviz.open_svg(svg_file_path)
