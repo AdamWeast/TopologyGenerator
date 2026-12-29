@@ -4,8 +4,17 @@ from topology.policy import Policy
 from topology.state import State
 from utils.random_stream import RandomStream
 from pathlib import Path
+from desktop.application import Application
 
 
+# Initialize the desktop application.
+application = Application()
+application.create_layout()
+application.create_header()
+application.create_policy_controls()
+application.run()
+
+"""
 # Initialize the topology policy, state, and deterministic random stream.
 policy = Policy()
 state = State()
@@ -30,3 +39,4 @@ graphviz.convert_dot_to_svg(dot_file_path, svg_file_path)
 
 # Open the generated SVG visualization.
 graphviz.open_svg(svg_file_path)
+"""

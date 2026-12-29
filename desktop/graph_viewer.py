@@ -1,0 +1,1 @@
+"""Provide interactive graph visualization for the desktop application."""
